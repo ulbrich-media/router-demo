@@ -1,48 +1,97 @@
 import { Route as ProductDetailRoute } from '@/routes/products/$productId/index'
 import { Route as ProductEditRoute } from '@/routes/products/$productId/edit'
+import { Route as ProductsIndexRoute } from '@/routes/products/index'
+import { FilterControls } from '@/components/FilterControls'
 import { type Product } from '@/mock/products'
+import { type ProductsSearch } from '@/routes/products/index'
 
 interface ProductsPageProps {
   products: Product[]
+  search: ProductsSearch
+  availableCategories: string[]
+  totalProducts: number
 }
 
-export function ProductsPage({ products }: ProductsPageProps) {
+export function ProductsPage({
+  products,
+  search,
+  availableCategories,
+  totalProducts,
+}: ProductsPageProps) {
+  const hasActiveFilters = !!search.q || !!search.category || !!search.inStock
+
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-6">Products</h1>
+      <div className="flex justify-between items-center mb-6">
+        <h1 className="text-3xl font-bold">Products</h1>
+        <div className="text-sm text-base-content/70">
+          {hasActiveFilters ? (
+            <span>
+              Showing {products.length} of {totalProducts} products
+            </span>
+          ) : (
+            <span>{totalProducts} products</span>
+          )}
+        </div>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {products.map((product) => (
-          <div key={product.id} className="card bg-base-200 shadow">
-            <div className="card-body">
-              <h2 className="card-title">{product.name}</h2>
-              <p className="text-sm text-base-content/70">{product.category}</p>
-              <p className="text-lg font-semibold">${product.price.toFixed(2)}</p>
-              <div className="flex items-center gap-2 mb-2">
-                <span
-                  className={`badge ${product.inStock ? 'badge-success' : 'badge-error'}`}
-                >
-                  {product.inStock ? 'In Stock' : 'Out of Stock'}
-                </span>
-              </div>
-              <div className="card-actions">
-                <ProductDetailRoute.Link
-                  params={{ productId: product.id }}
-                  className="btn btn-sm btn-outline"
-                >
-                  View
-                </ProductDetailRoute.Link>
-                <ProductEditRoute.Link
-                  params={{ productId: product.id }}
-                  className="btn btn-sm btn-ghost"
-                >
-                  Edit
-                </ProductEditRoute.Link>
+      {/* Filter Controls */}
+      <FilterControls
+        search={search}
+        availableCategories={availableCategories}
+        hasActiveFilters={hasActiveFilters}
+      />
+
+      {/* Products Grid */}
+      {products.length === 0 ? (
+        <div className="text-center py-12">
+          <div className="text-6xl opacity-20 mb-4">📦</div>
+          <h3 className="text-xl font-semibold mb-2">No products found</h3>
+          <p className="text-base-content/70 mb-4">
+            {hasActiveFilters
+              ? 'Try adjusting your filters to see more products.'
+              : 'There are no products available right now.'}
+          </p>
+          {hasActiveFilters && (
+            <ProductsIndexRoute.Link search={{}} className="btn btn-primary">
+              Clear Filters
+            </ProductsIndexRoute.Link>
+          )}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {products.map((product) => (
+            <div key={product.id} className="card bg-base-200 shadow">
+              <div className="card-body">
+                <h2 className="card-title">{product.name}</h2>
+                <p className="text-sm text-base-content/70">{product.category}</p>
+                <p className="text-lg font-semibold">${product.price.toFixed(2)}</p>
+                <div className="flex items-center gap-2 mb-2">
+                  <span
+                    className={`badge ${product.inStock ? 'badge-success' : 'badge-error'}`}
+                  >
+                    {product.inStock ? 'In Stock' : 'Out of Stock'}
+                  </span>
+                </div>
+                <div className="card-actions">
+                  <ProductDetailRoute.Link
+                    params={{ productId: product.id }}
+                    className="btn btn-sm btn-outline"
+                  >
+                    View
+                  </ProductDetailRoute.Link>
+                  <ProductEditRoute.Link
+                    params={{ productId: product.id }}
+                    className="btn btn-sm btn-ghost"
+                  >
+                    Edit
+                  </ProductEditRoute.Link>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
