@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { getProductById } from '@/mock/products'
 import { ProductEditPage } from '@/pages/ProductEditPage'
 
-export const Route = createFileRoute('/products/$productId/edit')({
+export const Route = createFileRoute('/_productDetail/products/$productId/edit')({
   component: ProductEditRouteComponent,
 })
 

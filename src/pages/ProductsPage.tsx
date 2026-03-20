@@ -1,9 +1,9 @@
-import { Route as ProductDetailRoute } from '@/routes/products/$productId/index'
-import { Route as ProductEditRoute } from '@/routes/products/$productId/edit'
-import { Route as ProductsIndexRoute } from '@/routes/products/index'
+import { Route as ProductDetailRoute } from '@/routes/_productsList.products/$productId.tsx'
+import { Route as ProductEditRoute } from '@/routes/_productDetail.products/$productId.edit.tsx'
+import { Route as ProductsIndexRoute } from '@/routes/_productsList.products/index'
 import { FilterControls } from '@/components/FilterControls'
 import { type Product } from '@/mock/products'
-import { type ProductsSearch } from '@/routes/products/index'
+import { type ProductsSearch } from '@/routes/_productsList.products/index'
 
 interface ProductsPageProps {
   products: Product[]

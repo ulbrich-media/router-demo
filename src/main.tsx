@@ -18,9 +18,6 @@ declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router
   }
-  interface RouterContext {
-    queryClient: QueryClient
-  }
 }
 
 createRoot(document.getElementById('root')!).render(

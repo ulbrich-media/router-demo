@@ -1,8 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Outlet } from '@tanstack/react-router'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { z } from 'zod'
 import { getProducts, filterProducts, getUniqueCategories } from '@/mock/products'
-import { ProductsPage } from '@/pages/ProductsPage'
+import { ProductsLayoutPage } from '@/pages/ProductsLayoutPage'
 
 const productsSearchSchema = z.object({
   q: z.string().optional(),
@@ -12,8 +12,8 @@ const productsSearchSchema = z.object({
 
 export type ProductsSearch = z.infer<typeof productsSearchSchema>
 
-export const Route = createFileRoute('/products/')({
-  component: ProductsRouteComponent,
+export const Route = createFileRoute('/_productsList/products')({
+  component: ProductsLayoutRouteComponent,
   validateSearch: productsSearchSchema,
   loader: ({ context: { queryClient } }) =>
     queryClient.ensureQueryData({
@@ -22,7 +22,7 @@ export const Route = createFileRoute('/products/')({
     }),
 })
 
-function ProductsRouteComponent() {
+function ProductsLayoutRouteComponent() {
   const search = Route.useSearch()
   const { data: allProducts } = useSuspenseQuery({
     queryKey: ['products'],
@@ -34,11 +34,16 @@ function ProductsRouteComponent() {
   const availableCategories = getUniqueCategories(allProducts)
 
   return (
-    <ProductsPage
-      products={filteredProducts}
-      search={search}
-      availableCategories={availableCategories}
-      totalProducts={allProducts.length}
-    />
+    <>
+      {/* Products List - always rendered */}
+      <ProductsLayoutPage
+        products={filteredProducts}
+        search={search}
+        availableCategories={availableCategories}
+        totalProducts={allProducts.length}
+      />
+
+      <Outlet />
+    </>
   )
 }

@@ -1,5 +1,5 @@
-import { Route as ProductsIndexRoute } from '@/routes/products/index'
-import { type ProductsSearch } from '@/routes/products/index.tsx'
+import { Route as ProductsListRoute } from '@/routes/_productsList.products/index.tsx'
+import { type ProductsSearch } from '@/routes/_productsList.products/route.tsx'
 import { useState, useEffect } from 'react'
 
 // Helper function to clean up search params - removes undefined, empty strings, and false values
@@ -32,7 +32,7 @@ export function FilterControls({
   availableCategories,
   hasActiveFilters,
 }: FilterControlsProps) {
-  const navigate = ProductsIndexRoute.useNavigate()
+  const navigate = ProductsListRoute.useNavigate()
   const [searchText, setSearchText] = useState(search.q || '')
 
   // Update local search text when URL search param changes

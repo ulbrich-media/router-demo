@@ -1,4 +1,4 @@
-import { Route as ProductsIndexRoute } from '@/routes/products/index'
+import { Route as ProductsListRoute } from '@/routes/_productsList.products/index.tsx'
 
 export function HomePage() {
   return (
@@ -15,9 +15,9 @@ export function HomePage() {
             <h2 className="card-title">Products</h2>
             <p>Browse the product catalog, view details, and edit products.</p>
             <div className="card-actions">
-              <ProductsIndexRoute.Link className="btn btn-primary">
+              <ProductsListRoute.Link className="btn btn-primary">
                 View Products
-              </ProductsIndexRoute.Link>
+              </ProductsListRoute.Link>
             </div>
           </div>
         </div>
