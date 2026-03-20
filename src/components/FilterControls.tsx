@@ -1,6 +1,7 @@
 import { Route as ProductsListRoute } from '@/routes/_productsList.products/index.tsx'
 import { type ProductsSearch } from '@/routes/_productsList.products/route.tsx'
 import { useState, useEffect } from 'react'
+import {EraserIcon} from "lucide-react";
 
 // Helper function to clean up search params - removes undefined, empty strings, and false values
 function cleanSearchParams(search: Partial<ProductsSearch>): Partial<ProductsSearch> {
@@ -89,75 +90,65 @@ export function FilterControls({
   }
 
   return (
-    <div className="card bg-base-100 shadow-sm mb-6">
+    <div className="card bg-base-300 shadow-sm mb-6">
       <div className="card-body">
-        <h2 className="card-title text-lg mb-4">Filter Products</h2>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <h2 className="card-title">Filter Products</h2>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           {/* Search Input */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">Search</span>
-            </label>
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">Search</legend>
             <input
-              type="text"
-              placeholder="Search products..."
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              className="input input-bordered w-full"
-            />
-          </div>
+                type="text"
+                className="input w-full"
+                placeholder="Search products..."
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)} />
+          </fieldset>
 
           {/* Category Filter */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">Category</span>
-            </label>
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">Category</legend>
             <select
-              className="select select-bordered w-full"
-              value={search.category || ''}
-              onChange={(e) => handleCategoryChange(e.target.value)}
+                className="select select-bordered w-full"
+                value={search.category || ''}
+                onChange={(e) => handleCategoryChange(e.target.value)}
             >
               <option value="">All Categories</option>
               {availableCategories.map((category) => (
-                <option key={category} value={category}>
-                  {category}
-                </option>
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
               ))}
             </select>
-          </div>
+          </fieldset>
 
           {/* In Stock Filter */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">Availability</span>
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">Availability</legend>
+            <label className="label pt-2">
+              <input type="checkbox"
+                     className="toggle toggle-success"
+                     checked={search.inStock || false}
+                     onChange={(e) => handleInStockChange(e.target.checked)} />
+              In Stock Only
             </label>
-            <div className="flex items-center space-x-4 pt-3">
-              <label className="cursor-pointer label">
-                <span className="label-text mr-2">In Stock Only</span>
-                <input
-                  type="checkbox"
-                  className="toggle toggle-success"
-                  checked={search.inStock || false}
-                  onChange={(e) => handleInStockChange(e.target.checked)}
-                />
-              </label>
-            </div>
-          </div>
+          </fieldset>
 
           {/* Clear Filters */}
-          <div className="form-control">
-            <label className="label">
-              <span className="label-text">&nbsp;</span>
-            </label>
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend">&nbsp;</legend>
+            <div>
             {hasActiveFilters && (
-              <button
-                onClick={handleClearFilters}
-                className="btn btn-ghost"
-              >
-                Clear Filters
-              </button>
+                <button
+                    onClick={handleClearFilters}
+                    className="btn btn-ghost"
+                >
+                  <EraserIcon className="size-4"/>
+                  Clear Filters
+                </button>
             )}
-          </div>
+            </div>
+          </fieldset>
         </div>
       </div>
     </div>

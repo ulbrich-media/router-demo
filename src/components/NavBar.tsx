@@ -1,6 +1,7 @@
 import { Route as IndexRoute } from '@/routes/index'
 import { Route as ProductsListRoute } from '@/routes/_productsList.products/index.tsx'
 import { currentUser } from '@/mock/auth'
+import { PackageSearchIcon} from "lucide-react";
 
 export function NavBar() {
   return (
@@ -12,30 +13,30 @@ export function NavBar() {
       </div>
 
       <div className="navbar-center hidden sm:flex">
-        <ul className="menu menu-horizontal px-1 gap-1">
+        <ul className="menu menu-horizontal">
           <li>
-            <ProductsListRoute.Link
-              className="[&.active]:font-semibold [&.active]:text-primary"
-            >
-              Products
-            </ProductsListRoute.Link>
+              <ProductsListRoute.Link
+                  activeProps={{
+                      className: 'menu-active',
+                  }}
+              >
+                  <PackageSearchIcon className="size-4" />
+                  Products
+                  <span className="badge badge-xs badge-warning">NEW</span>
+              </ProductsListRoute.Link>
           </li>
         </ul>
       </div>
 
-      <div className="navbar-end">
+    <div className="navbar-end">
         <div className="flex items-center gap-2">
-          <span className="hidden sm:inline text-sm text-base-content/70">
-            {currentUser.name}
-          </span>
-          <div className="avatar avatar-placeholder">
-            <div className="bg-primary text-primary-content rounded-full w-8">
-              <span className="text-xs">{currentUser.name.charAt(0)}</span>
+            <div className="avatar avatar-placeholder">
+                <div className="bg-accent text-accent-content w-8 rounded-full">
+                    <span className="text-xs">{currentUser.name.charAt(0)}</span>
+                </div>
             </div>
-          </div>
-          <span className="badge badge-outline badge-sm">{currentUser.role}</span>
         </div>
-      </div>
+    </div>
     </nav>
   )
 }

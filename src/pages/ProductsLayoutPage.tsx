@@ -4,6 +4,7 @@ import { Route as ProductsLayoutRoute } from '@/routes/_productsList.products/ro
 import { FilterControls } from '@/components/FilterControls'
 import { type Product } from '@/mock/products'
 import { type ProductsSearch } from '@/routes/_productsList.products/route.tsx'
+import {BanIcon, EditIcon, EraserIcon, InfoIcon} from "lucide-react";
 
 interface ProductsLayoutPageProps {
   products: Product[]
@@ -45,7 +46,7 @@ export function ProductsLayoutPage({
       {/* Products Grid */}
       {products.length === 0 ? (
         <div className="text-center py-12">
-          <div className="text-6xl opacity-20 mb-4">📦</div>
+          <BanIcon className="size-16 opacity-20 mb-4 mx-auto" />
           <h3 className="text-xl font-semibold mb-2">No products found</h3>
           <p className="text-base-content/70 mb-4">
             {hasActiveFilters
@@ -54,6 +55,7 @@ export function ProductsLayoutPage({
           </p>
           {hasActiveFilters && (
             <ProductsLayoutRoute.Link search={{}} className="btn btn-primary">
+                <EraserIcon className="size-4" />
               Clear Filters
             </ProductsLayoutRoute.Link>
           )}
@@ -61,11 +63,11 @@ export function ProductsLayoutPage({
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {products.map((product) => (
-            <div key={product.id} className="card bg-base-200 shadow">
+            <div key={product.id} className="card bg-base-300 shadow">
               <div className="card-body">
                 <h2 className="card-title">{product.name}</h2>
                 <p className="text-sm text-base-content/70">{product.category}</p>
-                <p className="text-lg font-semibold">${product.price.toFixed(2)}</p>
+                <p className="text-lg font-semibold">{product.price.toFixed(2)} EUR</p>
                 <div className="flex items-center gap-2 mb-2">
                   <span
                     className={`badge ${product.inStock ? 'badge-success' : 'badge-error'}`}
@@ -73,19 +75,21 @@ export function ProductsLayoutPage({
                     {product.inStock ? 'In Stock' : 'Out of Stock'}
                   </span>
                 </div>
-                <div className="card-actions">
+                <div className="card-actions gap-4">
                   <ProductDetailRoute.Link
                     params={{ productId: product.id }}
                     search={search}
-                    className="btn btn-sm btn-outline"
+                    className="btn btn-sm btn-primary"
                   >
+                      <InfoIcon className="size-4" />
                     View
                   </ProductDetailRoute.Link>
                   <ProductEditRoute.Link
                     params={{ productId: product.id }}
-                    className="btn btn-sm btn-ghost"
+                    className="btn btn-sm btn-primary btn-soft"
                   >
-                    Edit
+                    <EditIcon className="size-4" />
+                      Edit
                   </ProductEditRoute.Link>
                 </div>
               </div>

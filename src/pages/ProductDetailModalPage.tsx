@@ -2,6 +2,7 @@ import { Route as ProductsLayoutRoute } from '@/routes/_productsList.products/in
 import { Route as ProductEditRoute } from '@/routes/_productDetail.products/$productId.edit.tsx'
 import { type Product } from '@/mock/products'
 import {Modal} from "@/components/Modal.tsx";
+import {BoxIcon, PencilIcon} from "lucide-react";
 
 interface ProductDetailModalPageProps {
   product: Product
@@ -12,14 +13,14 @@ export function ProductDetailModalPage({ product, productId }: ProductDetailModa
   const navigateToList = ProductsLayoutRoute.useNavigate()
 
   return (
-      <Modal isOpen onClose={() => navigateToList({})}>
+      <Modal isOpen onClose={() => navigateToList({})} size="lg">
     <div>
       <h2 className="text-2xl font-bold mb-4">{product.name}</h2>
 
       <div className="grid md:grid-cols-2 gap-6">
         {/* Product Image Placeholder */}
         <div className="bg-base-200 rounded-lg aspect-square flex items-center justify-center">
-          <div className="text-6xl opacity-20">📦</div>
+          <BoxIcon className="opacity-20 size-24" />
         </div>
 
         {/* Product Details */}
@@ -34,7 +35,7 @@ export function ProductDetailModalPage({ product, productId }: ProductDetailModa
           </div>
 
           <div className="text-3xl font-bold text-primary">
-            ${product.price.toFixed(2)}
+            {product.price.toFixed(2)} EUR
           </div>
 
           <div>
@@ -47,16 +48,11 @@ export function ProductDetailModalPage({ product, productId }: ProductDetailModa
           <div className="pt-4 space-y-3">
             <ProductEditRoute.Link
               params={{ productId }}
-              className="btn btn-primary w-full"
+              className="btn btn-primary"
             >
+              <PencilIcon className="size-4" />
               Edit Product
             </ProductEditRoute.Link>
-
-            <ProductsLayoutRoute.Link
-              className="btn btn-ghost w-full"
-            >
-              Back to Products
-            </ProductsLayoutRoute.Link>
           </div>
         </div>
       </div>
