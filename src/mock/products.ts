@@ -1,0 +1,77 @@
+export interface Product {
+  id: string
+  name: string
+  category: string
+  price: number
+  description: string
+  inStock: boolean
+}
+
+export const PRODUCTS: Product[] = [
+  {
+    id: '1',
+    name: 'Mechanical Keyboard',
+    category: 'Electronics',
+    price: 129.99,
+    description:
+      'A satisfying full-size mechanical keyboard with Cherry MX Brown switches and RGB backlighting.',
+    inStock: true,
+  },
+  {
+    id: '2',
+    name: 'Ergonomic Mouse',
+    category: 'Electronics',
+    price: 59.99,
+    description:
+      'Wireless vertical ergonomic mouse designed to reduce wrist strain during long work sessions.',
+    inStock: true,
+  },
+  {
+    id: '3',
+    name: 'Standing Desk Mat',
+    category: 'Office',
+    price: 44.95,
+    description:
+      'Anti-fatigue foam mat with beveled edges to keep you comfortable while standing at your desk.',
+    inStock: false,
+  },
+  {
+    id: '4',
+    name: 'USB-C Hub',
+    category: 'Electronics',
+    price: 34.99,
+    description:
+      '7-in-1 USB-C hub with HDMI, USB-A, SD card reader, and 100W pass-through charging.',
+    inStock: true,
+  },
+  {
+    id: '5',
+    name: 'Monitor Light Bar',
+    category: 'Lighting',
+    price: 39.0,
+    description:
+      'Screen-mounted LED light bar with auto-dimming and asymmetric lighting that avoids glare.',
+    inStock: true,
+  },
+  {
+    id: '6',
+    name: 'Cable Management Kit',
+    category: 'Office',
+    price: 18.5,
+    description:
+      'Assorted cable clips, velcro ties, and a under-desk cable tray for a clean workspace.',
+    inStock: false,
+  },
+]
+
+const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+export async function getProducts(): Promise<Product[]> {
+  await delay(400)
+  return PRODUCTS
+}
+
+export async function getProductById(id: string): Promise<Product | undefined> {
+  await delay(300)
+  return PRODUCTS.find((p) => p.id === id)
+}
