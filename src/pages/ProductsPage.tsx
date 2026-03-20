@@ -1,5 +1,6 @@
-import { Link } from '@tanstack/react-router'
-import { Product } from '@/mock/products'
+import { Route as ProductDetailRoute } from '@/routes/products/$productId/index'
+import { Route as ProductEditRoute } from '@/routes/products/$productId/edit'
+import { type Product } from '@/mock/products'
 
 interface ProductsPageProps {
   products: Product[]
@@ -25,20 +26,18 @@ export function ProductsPage({ products }: ProductsPageProps) {
                 </span>
               </div>
               <div className="card-actions">
-                <Link
-                  to="/products/$productId"
+                <ProductDetailRoute.Link
                   params={{ productId: product.id }}
                   className="btn btn-sm btn-outline"
                 >
                   View
-                </Link>
-                <Link
-                  to="/products/$productId/edit"
+                </ProductDetailRoute.Link>
+                <ProductEditRoute.Link
                   params={{ productId: product.id }}
                   className="btn btn-sm btn-ghost"
                 >
                   Edit
-                </Link>
+                </ProductEditRoute.Link>
               </div>
             </div>
           </div>

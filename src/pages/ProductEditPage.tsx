@@ -1,8 +1,9 @@
-import { Link } from '@tanstack/react-router'
+import { Route as ProductsIndexRoute } from '@/routes/products/index'
+import { Route as ProductDetailRoute } from '@/routes/products/$productId/index'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Product } from '@/mock/products'
+import { type Product } from '@/mock/products'
 import { useEffect } from 'react'
 
 const productSchema = z.object({
@@ -48,12 +49,12 @@ export function ProductEditPage({ product, productId, onSubmit }: ProductEditPag
       <div className="breadcrumbs text-sm mb-4">
         <ul>
           <li>
-            <Link to="/products">Products</Link>
+            <ProductsIndexRoute.Link>Products</ProductsIndexRoute.Link>
           </li>
           <li>
-            <Link to="/products/$productId" params={{ productId }}>
+            <ProductDetailRoute.Link params={{ productId }}>
               {product.name}
-            </Link>
+            </ProductDetailRoute.Link>
           </li>
           <li>Edit</li>
         </ul>
@@ -155,13 +156,12 @@ export function ProductEditPage({ product, productId, onSubmit }: ProductEditPag
             </div>
 
             <div className="card-actions justify-end pt-4">
-              <Link
-                to="/products/$productId"
+              <ProductDetailRoute.Link
                 params={{ productId }}
                 className="btn btn-ghost"
               >
                 Cancel
-              </Link>
+              </ProductDetailRoute.Link>
               <button
                 type="submit"
                 className="btn btn-primary"

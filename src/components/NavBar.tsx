@@ -1,24 +1,24 @@
-import { Link } from '@tanstack/react-router'
+import { Route as IndexRoute } from '@/routes/index'
+import { Route as ProductsIndexRoute } from '@/routes/products/index'
 import { currentUser } from '@/mock/auth'
 
 export function NavBar() {
   return (
     <nav className="navbar bg-base-300 shadow-sm px-4">
       <div className="navbar-start">
-        <Link to="/" className="btn btn-ghost text-lg font-bold">
+        <IndexRoute.Link className="btn btn-ghost text-lg font-bold">
           Router Demo
-        </Link>
+        </IndexRoute.Link>
       </div>
 
       <div className="navbar-center hidden sm:flex">
         <ul className="menu menu-horizontal px-1 gap-1">
           <li>
-            <Link
-              to="/products"
+            <ProductsIndexRoute.Link
               className="[&.active]:font-semibold [&.active]:text-primary"
             >
               Products
-            </Link>
+            </ProductsIndexRoute.Link>
           </li>
         </ul>
       </div>

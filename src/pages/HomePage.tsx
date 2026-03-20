@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/react-router'
+import { Route as ProductsIndexRoute } from '@/routes/products/index'
 
 export function HomePage() {
   return (
@@ -15,9 +15,9 @@ export function HomePage() {
             <h2 className="card-title">Products</h2>
             <p>Browse the product catalog, view details, and edit products.</p>
             <div className="card-actions">
-              <Link to="/products" className="btn btn-primary">
+              <ProductsIndexRoute.Link className="btn btn-primary">
                 View Products
-              </Link>
+              </ProductsIndexRoute.Link>
             </div>
           </div>
         </div>
