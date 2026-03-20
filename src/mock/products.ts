@@ -75,3 +75,39 @@ export async function getProductById(id: string): Promise<Product | undefined> {
   await delay(300)
   return PRODUCTS.find((p) => p.id === id)
 }
+
+export interface ProductFilters {
+  q?: string
+  category?: string
+  inStock?: boolean
+}
+
+export function filterProducts(products: Product[], filters: ProductFilters): Product[] {
+  return products.filter((product) => {
+    // Text search in name and description
+    if (filters.q) {
+      const query = filters.q.toLowerCase()
+      const matchesText =
+        product.name.toLowerCase().includes(query) ||
+        product.description.toLowerCase().includes(query)
+      if (!matchesText) return false
+    }
+
+    // Category filter
+    if (filters.category) {
+      if (product.category !== filters.category) return false
+    }
+
+    // Stock status filter
+    if (filters.inStock) {
+      if (!product.inStock) return false
+    }
+
+    return true
+  })
+}
+
+export function getUniqueCategories(products: Product[]): string[] {
+  const categories = products.map(p => p.category)
+  return Array.from(new Set(categories)).sort()
+}

@@ -1,9 +1,10 @@
-import { Route as ProductsIndexRoute } from '@/routes/products/index'
-import { Route as ProductDetailRoute } from '@/routes/products/$productId/index'
+import { Route as ProductsIndexRoute } from '@/routes/_productsList.products/index'
+import { Route as ProductDetailRoute } from '@/routes/_productsList.products/$productId.tsx'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { type Product } from '@/mock/products'
+import { FormBlocker } from '@/components/FormBlocker'
 import { useEffect } from 'react'
 
 const productSchema = z.object({
@@ -46,6 +47,14 @@ export function ProductEditPage({ product, productId, onSubmit }: ProductEditPag
 
   return (
     <div className="max-w-lg">
+      {/* Form blocker for unsaved changes */}
+      <FormBlocker
+        isDirty={isDirty}
+        isSubmitting={isSubmitting}
+        dialogTitle="Unsaved Product Changes"
+        dialogMessage="You have unsaved changes to this product that will be lost if you continue. Are you sure you want to leave without saving?"
+      />
+
       <div className="breadcrumbs text-sm mb-4">
         <ul>
           <li>

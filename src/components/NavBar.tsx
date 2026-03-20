@@ -1,5 +1,5 @@
 import { Route as IndexRoute } from '@/routes/index'
-import { Route as ProductsIndexRoute } from '@/routes/products/index'
+import { Route as ProductsListRoute } from '@/routes/_productsList.products/index.tsx'
 import { currentUser } from '@/mock/auth'
 
 export function NavBar() {
@@ -14,11 +14,11 @@ export function NavBar() {
       <div className="navbar-center hidden sm:flex">
         <ul className="menu menu-horizontal px-1 gap-1">
           <li>
-            <ProductsIndexRoute.Link
+            <ProductsListRoute.Link
               className="[&.active]:font-semibold [&.active]:text-primary"
             >
               Products
-            </ProductsIndexRoute.Link>
+            </ProductsListRoute.Link>
           </li>
         </ul>
       </div>

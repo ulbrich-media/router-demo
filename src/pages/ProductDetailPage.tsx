@@ -1,5 +1,5 @@
-import { Route as ProductsIndexRoute } from '@/routes/products/index'
-import { Route as ProductEditRoute } from '@/routes/products/$productId/edit'
+import { Route as ProductsIndexRoute } from '@/routes/_productsList.products/index'
+import { Route as ProductEditRoute } from '@/routes/_productDetail.products/$productId.edit.tsx'
 import { type Product } from '@/mock/products'
 
 interface ProductDetailPageProps {
