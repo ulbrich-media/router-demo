@@ -84,96 +84,125 @@ function ProductEditPage() {
 
       <h1 className="text-2xl font-bold mb-6">Edit Product</h1>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
-        <div className="form-control">
-          <label className="label" htmlFor="name">
-            <span className="label-text">Name</span>
-          </label>
-          <input
-            id="name"
-            className={`input input-bordered ${errors.name ? 'input-error' : ''}`}
-            {...register('name')}
-          />
-          {errors.name && (
-            <span className="label-text-alt text-error mt-1">{errors.name.message}</span>
-          )}
-        </div>
+      <div className="card bg-base-100 shadow-lg">
+        <div className="card-body">
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            <div className="divider divider-start text-base-content/70">Product Information</div>
 
-        <div className="form-control">
-          <label className="label" htmlFor="category">
-            <span className="label-text">Category</span>
-          </label>
-          <input
-            id="category"
-            className={`input input-bordered ${errors.category ? 'input-error' : ''}`}
-            {...register('category')}
-          />
-          {errors.category && (
-            <span className="label-text-alt text-error mt-1">{errors.category.message}</span>
-          )}
-        </div>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium">Product Name</span>
+              </label>
+              <input
+                type="text"
+                placeholder="Enter product name"
+                className={`input input-bordered w-full ${errors.name ? 'input-error' : ''}`}
+                {...register('name')}
+              />
+              {errors.name && (
+                <label className="label">
+                  <span className="label-text-alt text-error">{errors.name.message}</span>
+                </label>
+              )}
+            </div>
 
-        <div className="form-control">
-          <label className="label" htmlFor="price">
-            <span className="label-text">Price</span>
-          </label>
-          <input
-            id="price"
-            type="number"
-            step="0.01"
-            className={`input input-bordered ${errors.price ? 'input-error' : ''}`}
-            {...register('price', { valueAsNumber: true })}
-          />
-          {errors.price && (
-            <span className="label-text-alt text-error mt-1">{errors.price.message}</span>
-          )}
-        </div>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium">Category</span>
+              </label>
+              <input
+                type="text"
+                placeholder="Enter product category"
+                className={`input input-bordered w-full ${errors.category ? 'input-error' : ''}`}
+                {...register('category')}
+              />
+              {errors.category && (
+                <label className="label">
+                  <span className="label-text-alt text-error">{errors.category.message}</span>
+                </label>
+              )}
+            </div>
 
-        <div className="form-control">
-          <label className="label" htmlFor="description">
-            <span className="label-text">Description</span>
-          </label>
-          <textarea
-            id="description"
-            className={`textarea textarea-bordered ${errors.description ? 'textarea-error' : ''}`}
-            rows={3}
-            {...register('description')}
-          />
-          {errors.description && (
-            <span className="label-text-alt text-error mt-1">{errors.description.message}</span>
-          )}
-        </div>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium">Description</span>
+              </label>
+              <textarea
+                className={`textarea textarea-bordered w-full ${errors.description ? 'textarea-error' : ''}`}
+                placeholder="Enter product description"
+                rows={4}
+                {...register('description')}
+              />
+              {errors.description && (
+                <label className="label">
+                  <span className="label-text-alt text-error">{errors.description.message}</span>
+                </label>
+              )}
+            </div>
 
-        <div className="form-control">
-          <label className="label cursor-pointer justify-start gap-3" htmlFor="inStock">
-            <input
-              id="inStock"
-              type="checkbox"
-              className="toggle toggle-success"
-              {...register('inStock')}
-            />
-            <span className="label-text">In Stock</span>
-          </label>
-        </div>
+            <div className="divider divider-start text-base-content/70">Pricing & Availability</div>
 
-        <div className="flex gap-2 mt-2">
-          <button
-            type="submit"
-            className="btn btn-primary"
-            disabled={!isDirty || isSubmitting}
-          >
-            {isSubmitting ? <span className="loading loading-spinner loading-sm" /> : null}
-            Save Changes
-          </button>
-          <Link
-            to="/products/$productId"
-            params={{ productId }}
-            className="btn btn-ghost"
-          >
-            Cancel
-          </Link>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text font-medium">Price</span>
+                <span className="label-text-alt">USD</span>
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                placeholder="0.00"
+                className={`input input-bordered w-full ${errors.price ? 'input-error' : ''}`}
+                {...register('price', { valueAsNumber: true })}
+              />
+              {errors.price && (
+                <label className="label">
+                  <span className="label-text-alt text-error">{errors.price.message}</span>
+                </label>
+              )}
+            </div>
+
+            <div className="form-control">
+              <label className="cursor-pointer label">
+                <span className="label-text font-medium">Product Availability</span>
+                <input
+                  type="checkbox"
+                  className="toggle toggle-success"
+                  {...register('inStock')}
+                />
+              </label>
+              <label className="label">
+                <span className="label-text-alt text-base-content/60">
+                  Toggle to mark product as in stock
+                </span>
+              </label>
+            </div>
+
+            <div className="card-actions justify-end pt-4">
+              <Link
+                to="/products/$productId"
+                params={{ productId }}
+                className="btn btn-ghost"
+              >
+                Cancel
+              </Link>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={!isDirty || isSubmitting}
+              >
+                {isSubmitting ? (
+                  <>
+                    <span className="loading loading-spinner loading-sm" />
+                    Saving...
+                  </>
+                ) : (
+                  'Save Changes'
+                )}
+              </button>
+            </div>
+          </form>
         </div>
-      </form>
+      </div>
     </div>
   )
 }

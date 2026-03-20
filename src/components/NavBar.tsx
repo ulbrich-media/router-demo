@@ -28,7 +28,7 @@ export function NavBar() {
           <span className="hidden sm:inline text-sm text-base-content/70">
             {currentUser.name}
           </span>
-          <div className="avatar placeholder">
+          <div className="avatar avatar-placeholder">
             <div className="bg-primary text-primary-content rounded-full w-8">
               <span className="text-xs">{currentUser.name.charAt(0)}</span>
             </div>
