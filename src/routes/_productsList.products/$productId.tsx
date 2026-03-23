@@ -7,6 +7,7 @@ import { Route as ProductsLayoutRoute } from '@/routes/_productsList.products/in
 import { NotFoundContent, ErrorContent } from '@/components/RouteStatus'
 
 export const Route = createFileRoute('/_productsList/products/$productId')({
+  pendingComponent: ProductDetailModalPendingComponent,
   params: {
     parse: ({ productId: productIdRaw }) => {
       const productId = Number(productIdRaw)
@@ -43,6 +44,47 @@ function ProductDetailModalRouteComponent() {
       productId={productId}
       showEditLink={isAuthenticated}
     />
+  )
+}
+
+function ProductDetailModalPendingComponent() {
+  const navigateToList = ProductsLayoutRoute.useNavigate()
+
+  return (
+    <Modal
+      isOpen
+      onClose={() => navigateToList({ search: (prev) => prev })}
+      size="lg"
+    >
+      <div>
+        <div className="skeleton h-8 w-52 mb-4" />
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="skeleton aspect-square rounded-lg" />
+
+          <div className="space-y-4">
+            <div className="flex gap-2">
+              <div className="skeleton h-5 w-20 rounded-full" />
+              <div className="skeleton h-5 w-20 rounded-full" />
+            </div>
+            <div className="skeleton h-9 w-36" />
+            <div className="space-y-2 pt-1">
+              <div className="skeleton h-4 w-full" />
+              <div className="skeleton h-4 w-full" />
+              <div className="skeleton h-4 w-3/4" />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-base-300">
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="skeleton h-4 w-28" />
+            <div className="skeleton h-4 w-28" />
+            <div className="skeleton h-4 w-28" />
+          </div>
+        </div>
+      </div>
+    </Modal>
   )
 }
 

@@ -1,5 +1,13 @@
 import { AlertTriangleIcon, SearchXIcon } from 'lucide-react'
 
+export function PageSpinner() {
+  return (
+    <div className="flex justify-center items-center min-h-[40vh]">
+      <span className="loading loading-spinner loading-lg" />
+    </div>
+  )
+}
+
 export function NotFoundContent() {
   return (
     <div className="flex flex-col items-center gap-4 py-8 text-center">

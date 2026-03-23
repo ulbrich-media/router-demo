@@ -64,7 +64,10 @@ export const PRODUCTS: Product[] = [
   },
 ]
 
-const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+import { getSlowMode } from '@/settings'
+
+const delay = (ms: number) =>
+  new Promise((resolve) => setTimeout(resolve, getSlowMode() ? ms * 10 : ms))
 
 export async function getProducts(): Promise<Product[]> {
   await delay(400)

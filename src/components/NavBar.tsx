@@ -1,9 +1,15 @@
 import { Route as IndexRoute } from '@/routes/index'
 import { Route as ProductsListRoute } from '@/routes/_productsList.products/index.tsx'
 import { Route as LoginRoute } from '@/routes/login.tsx'
+import { Route as SettingsRoute } from '@/routes/settings.tsx'
 import { useAuth } from '@/auth/AuthContext'
 import { useRouter } from '@tanstack/react-router'
-import { PackageSearchIcon, LogInIcon, LogOutIcon } from 'lucide-react'
+import {
+  PackageSearchIcon,
+  LogInIcon,
+  LogOutIcon,
+  SettingsIcon,
+} from 'lucide-react'
 
 export function NavBar() {
   const { isAuthenticated, user, logout } = useAuth()
@@ -34,6 +40,15 @@ export function NavBar() {
               Products
               <span className="badge badge-xs badge-warning">NEW</span>
             </ProductsListRoute.Link>
+          </li>
+          <li>
+            <SettingsRoute.Link
+              activeProps={{
+                className: 'menu-active',
+              }}
+            >
+              <SettingsIcon className="size-4" /> Settings
+            </SettingsRoute.Link>
           </li>
         </ul>
       </div>
