@@ -7,7 +7,7 @@ import { type Product } from '@/mock/products'
 import { FormBlocker } from '@/components/FormBlocker'
 import { useEffect } from 'react'
 
-const productSchema = z.object({
+export const productSchema = z.object({
   name: z.string().min(1, 'Name is required'),
   category: z.string().min(1, 'Category is required'),
   price: z.number().positive('Price must be positive'),
@@ -15,7 +15,7 @@ const productSchema = z.object({
   inStock: z.boolean(),
 })
 
-type ProductFormValues = z.infer<typeof productSchema>
+export type ProductFormValues = z.infer<typeof productSchema>
 
 interface ProductEditPageProps {
   product: Product
@@ -75,17 +75,15 @@ export function ProductEditPage({
 
       <h1 className="text-2xl font-bold mb-6">Edit Product</h1>
 
-      <div className="card bg-base-100 shadow-lg">
+      <div className="card bg-base-200 shadow-lg">
         <div className="card-body">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
             <div className="divider divider-start text-base-content/70">
               Product Information
             </div>
 
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium">Product Name</span>
-              </label>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend">Product Name</legend>
               <input
                 type="text"
                 placeholder="Enter product name"
@@ -93,18 +91,12 @@ export function ProductEditPage({
                 {...register('name')}
               />
               {errors.name && (
-                <label className="label">
-                  <span className="label-text-alt text-error">
-                    {errors.name.message}
-                  </span>
-                </label>
+                <span className="label text-error">{errors.name.message}</span>
               )}
-            </div>
+            </fieldset>
 
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium">Category</span>
-              </label>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend">Category</legend>
               <input
                 type="text"
                 placeholder="Enter product category"
@@ -112,18 +104,14 @@ export function ProductEditPage({
                 {...register('category')}
               />
               {errors.category && (
-                <label className="label">
-                  <span className="label-text-alt text-error">
-                    {errors.category.message}
-                  </span>
-                </label>
+                <span className="label text-error">
+                  {errors.category.message}
+                </span>
               )}
-            </div>
+            </fieldset>
 
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium">Description</span>
-              </label>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend">Description</legend>
               <textarea
                 className={`textarea textarea-bordered w-full ${errors.description ? 'textarea-error' : ''}`}
                 placeholder="Enter product description"
@@ -131,56 +119,51 @@ export function ProductEditPage({
                 {...register('description')}
               />
               {errors.description && (
-                <label className="label">
-                  <span className="label-text-alt text-error">
-                    {errors.description.message}
-                  </span>
-                </label>
+                <span className="label text-error">
+                  {errors.description.message}
+                </span>
               )}
-            </div>
+            </fieldset>
 
             <div className="divider divider-start text-base-content/70">
               Pricing & Availability
             </div>
 
-            <div className="form-control">
-              <label className="label">
-                <span className="label-text font-medium">Price</span>
-                <span className="label-text-alt">USD</span>
-              </label>
-              <input
-                type="number"
-                step="0.01"
-                placeholder="0.00"
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend">Price</legend>
+              <label
                 className={`input input-bordered w-full ${errors.price ? 'input-error' : ''}`}
-                {...register('price', { valueAsNumber: true })}
-              />
+              >
+                <input
+                  type="number"
+                  className="grow"
+                  step="0.01"
+                  placeholder="0.00"
+                  {...register('price', { valueAsNumber: true })}
+                />
+                <span className="badge badge-ghost">EUR</span>
+              </label>
               {errors.price && (
-                <label className="label">
-                  <span className="label-text-alt text-error">
-                    {errors.price.message}
-                  </span>
-                </label>
+                <span className="label text-error">{errors.price.message}</span>
               )}
-            </div>
+            </fieldset>
 
-            <div className="form-control">
-              <label className="cursor-pointer label">
-                <span className="label-text font-medium">
-                  Product Availability
-                </span>
+            <fieldset className="fieldset">
+              <legend className="fieldset-legend">Product Availability</legend>
+              <label className="label">
                 <input
                   type="checkbox"
                   className="toggle toggle-success"
                   {...register('inStock')}
-                />
+                />{' '}
+                Product is in stock
               </label>
-              <label className="label">
-                <span className="label-text-alt text-base-content/60">
-                  Toggle to mark product as in stock
+              {errors.inStock && (
+                <span className="label text-error">
+                  {errors.inStock.message}
                 </span>
-              </label>
-            </div>
+              )}
+            </fieldset>
 
             <div className="card-actions justify-end pt-4">
               <ProductDetailRoute.Link

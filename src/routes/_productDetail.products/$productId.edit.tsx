@@ -1,19 +1,12 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import type { ErrorComponentProps } from '@tanstack/react-router'
-import { z } from 'zod'
 import { getProductById } from '@/mock/products'
-import { ProductEditPage } from '@/pages/ProductEditPage'
+import {
+  ProductEditPage,
+  type ProductFormValues,
+} from '@/pages/ProductEditPage'
 import { NotFoundContent, ErrorContent } from '@/components/RouteStatus'
-
-const productFormSchema = z.object({
-  name: z.string().min(1, 'Name is required'),
-  category: z.string().min(1, 'Category is required'),
-  price: z.number().positive('Price must be positive'),
-  description: z.string().min(1, 'Description is required'),
-  inStock: z.boolean(),
-})
-
-type ProductFormValues = z.infer<typeof productFormSchema>
+import { Route as ListRoute } from '../_productsList.products/index.tsx'
 
 export const Route = createFileRoute(
   '/_productDetail/products/$productId/edit'
@@ -50,10 +43,13 @@ function ProductEditRouteComponent() {
   const { product } = Route.useLoaderData()
   const { productId } = Route.useParams()
 
+  const navigateToList = ListRoute.useNavigate()
+
   const handleSubmit = async (data: ProductFormValues) => {
     // Simulate save — no real API yet
     await new Promise((resolve) => setTimeout(resolve, 600))
     console.log('Saved:', data)
+    navigateToList({})
   }
 
   return (
