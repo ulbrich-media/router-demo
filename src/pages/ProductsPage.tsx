@@ -3,7 +3,7 @@ import { Route as ProductEditRoute } from '@/routes/_productDetail.products/$pro
 import { Route as ProductsIndexRoute } from '@/routes/_productsList.products/index'
 import { FilterControls } from '@/components/FilterControls'
 import { type Product } from '@/mock/products'
-import { type ProductsSearch } from '@/routes/_productsList.products/index'
+import { type ProductsSearch } from '@/routes/_productsList.products/route'
 
 interface ProductsPageProps {
   products: Product[]

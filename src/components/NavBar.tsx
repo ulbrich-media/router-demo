@@ -1,9 +1,19 @@
 import { Route as IndexRoute } from '@/routes/index'
 import { Route as ProductsListRoute } from '@/routes/_productsList.products/index.tsx'
-import { currentUser } from '@/mock/auth'
-import { PackageSearchIcon} from "lucide-react";
+import { Route as LoginRoute } from '@/routes/login.tsx'
+import { useAuth } from '@/auth/AuthContext'
+import { useRouter } from '@tanstack/react-router'
+import { PackageSearchIcon, LogInIcon, LogOutIcon } from 'lucide-react'
 
 export function NavBar() {
+  const { isAuthenticated, user, logout } = useAuth()
+  const router = useRouter()
+
+  function handleLogout() {
+    logout()
+    router.invalidate()
+  }
+
   return (
     <nav className="navbar bg-base-300 shadow-sm px-4">
       <div className="navbar-start">
@@ -15,28 +25,44 @@ export function NavBar() {
       <div className="navbar-center hidden sm:flex">
         <ul className="menu menu-horizontal">
           <li>
-              <ProductsListRoute.Link
-                  activeProps={{
-                      className: 'menu-active',
-                  }}
-              >
-                  <PackageSearchIcon className="size-4" />
-                  Products
-                  <span className="badge badge-xs badge-warning">NEW</span>
-              </ProductsListRoute.Link>
+            <ProductsListRoute.Link
+              activeProps={{
+                className: 'menu-active',
+              }}
+            >
+              <PackageSearchIcon className="size-4" />
+              Products
+              <span className="badge badge-xs badge-warning">NEW</span>
+            </ProductsListRoute.Link>
           </li>
         </ul>
       </div>
 
-    <div className="navbar-end">
-        <div className="flex items-center gap-2">
-            <div className="avatar avatar-placeholder">
-                <div className="bg-accent text-accent-content w-8 rounded-full">
-                    <span className="text-xs">{currentUser.name.charAt(0)}</span>
+      <div className="navbar-end">
+        <div className="flex items-center gap-3">
+          {isAuthenticated && user ? (
+            <>
+              <div className="hidden sm:flex items-center gap-2 text-sm">
+                <div className="avatar avatar-placeholder">
+                  <div className="bg-accent text-accent-content w-8 rounded-full">
+                    <span className="text-xs">{user.name.charAt(0)}</span>
+                  </div>
                 </div>
-            </div>
+                <span className="font-medium">{user.name}</span>
+              </div>
+              <button className="btn btn-ghost btn-sm gap-1" onClick={handleLogout}>
+                <LogOutIcon className="size-4" />
+                <span className="hidden sm:inline">Log out</span>
+              </button>
+            </>
+          ) : (
+            <LoginRoute.Link className="btn btn-primary btn-sm gap-1">
+              <LogInIcon className="size-4" />
+              Log in
+            </LoginRoute.Link>
+          )}
         </div>
-    </div>
+      </div>
     </nav>
   )
 }

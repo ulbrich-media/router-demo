@@ -19,7 +19,7 @@ type ProductFormValues = z.infer<typeof productSchema>
 
 interface ProductEditPageProps {
   product: Product
-  productId: string
+  productId: number
   onSubmit: (data: ProductFormValues) => Promise<void>
 }
 

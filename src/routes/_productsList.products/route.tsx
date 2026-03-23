@@ -29,6 +29,8 @@ function ProductsLayoutRouteComponent() {
     queryFn: getProducts,
   })
 
+  const { auth: { isAuthenticated } } = Route.useRouteContext();
+
   // Filter products based on search params
   const filteredProducts = filterProducts(allProducts, search)
   const availableCategories = getUniqueCategories(allProducts)
@@ -41,6 +43,7 @@ function ProductsLayoutRouteComponent() {
         search={search}
         availableCategories={availableCategories}
         totalProducts={allProducts.length}
+        showEditLink={isAuthenticated}
       />
 
       <Outlet />

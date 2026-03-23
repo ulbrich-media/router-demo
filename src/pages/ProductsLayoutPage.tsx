@@ -11,6 +11,7 @@ interface ProductsLayoutPageProps {
   search: ProductsSearch
   availableCategories: string[]
   totalProducts: number
+  showEditLink: boolean
 }
 
 export function ProductsLayoutPage({
@@ -18,6 +19,7 @@ export function ProductsLayoutPage({
   search,
   availableCategories,
   totalProducts,
+  showEditLink,
 }: ProductsLayoutPageProps) {
   const hasActiveFilters = !!search.q || !!search.category || !!search.inStock
 
@@ -84,13 +86,15 @@ export function ProductsLayoutPage({
                       <InfoIcon className="size-4" />
                     View
                   </ProductDetailRoute.Link>
-                  <ProductEditRoute.Link
-                    params={{ productId: product.id }}
-                    className="btn btn-sm btn-primary btn-soft"
-                  >
-                    <EditIcon className="size-4" />
-                      Edit
-                  </ProductEditRoute.Link>
+                  {showEditLink && (
+                    <ProductEditRoute.Link
+                      params={{ productId: product.id }}
+                      className="btn btn-sm btn-primary btn-soft"
+                    >
+                      <EditIcon className="size-4" />
+                        Edit
+                    </ProductEditRoute.Link>
+                  )}
                 </div>
               </div>
             </div>

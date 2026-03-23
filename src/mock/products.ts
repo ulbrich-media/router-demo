@@ -1,5 +1,5 @@
 export interface Product {
-  id: string
+  id: number
   name: string
   category: string
   price: number
@@ -9,7 +9,7 @@ export interface Product {
 
 export const PRODUCTS: Product[] = [
   {
-    id: '1',
+    id: 1,
     name: 'Mechanical Keyboard',
     category: 'Electronics',
     price: 129.99,
@@ -18,7 +18,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
   },
   {
-    id: '2',
+    id: 2,
     name: 'Ergonomic Mouse',
     category: 'Electronics',
     price: 59.99,
@@ -27,7 +27,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
   },
   {
-    id: '3',
+    id: 3,
     name: 'Standing Desk Mat',
     category: 'Office',
     price: 44.95,
@@ -36,7 +36,7 @@ export const PRODUCTS: Product[] = [
     inStock: false,
   },
   {
-    id: '4',
+    id: 4,
     name: 'USB-C Hub',
     category: 'Electronics',
     price: 34.99,
@@ -45,7 +45,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
   },
   {
-    id: '5',
+    id: 5,
     name: 'Monitor Light Bar',
     category: 'Lighting',
     price: 39.0,
@@ -54,7 +54,7 @@ export const PRODUCTS: Product[] = [
     inStock: true,
   },
   {
-    id: '6',
+    id: 6,
     name: 'Cable Management Kit',
     category: 'Office',
     price: 18.5,
@@ -71,7 +71,7 @@ export async function getProducts(): Promise<Product[]> {
   return PRODUCTS
 }
 
-export async function getProductById(id: string): Promise<Product | undefined> {
+export async function getProductById(id: number): Promise<Product | undefined> {
   await delay(300)
   return PRODUCTS.find((p) => p.id === id)
 }
