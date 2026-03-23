@@ -1,26 +1,7 @@
-import { Route as ProductsListRoute } from '@/routes/_productsList.products/index.tsx'
+import { Route as ProductsListRoute } from '@/routes/_productsList.products/route.tsx'
 import { type ProductsSearch } from '@/routes/_productsList.products/route.tsx'
 import { useState, useEffect } from 'react'
 import {EraserIcon} from "lucide-react";
-
-// Helper function to clean up search params - removes undefined, empty strings, and false values
-function cleanSearchParams(search: Partial<ProductsSearch>): Partial<ProductsSearch> {
-  const cleaned: Partial<ProductsSearch> = {}
-
-  if (search.q && search.q.trim() !== '') {
-    cleaned.q = search.q.trim()
-  }
-
-  if (search.category && search.category !== '') {
-    cleaned.category = search.category
-  }
-
-  if (search.inStock === true) {
-    cleaned.inStock = true
-  }
-
-  return cleaned
-}
 
 interface FilterControlsProps {
   search: ProductsSearch
@@ -34,23 +15,20 @@ export function FilterControls({
   hasActiveFilters,
 }: FilterControlsProps) {
   const navigate = ProductsListRoute.useNavigate()
-  const [searchText, setSearchText] = useState(search.q || '')
+  const q = search.q ?? ''
+  const [searchText, setSearchText] = useState(q)
 
   // Update local search text when URL search param changes
   useEffect(() => {
-    setSearchText(search.q || '')
-  }, [search.q])
+    setSearchText(q)
+  }, [q])
 
   // Debounced search function
   useEffect(() => {
     const timeoutId = setTimeout(() => {
-      if (searchText !== search.q) {
-        const newSearch = cleanSearchParams({
-          ...search,
-          q: searchText || undefined,
-        })
+      if (searchText !== q) {
         navigate({
-          search: newSearch,
+          search: (prev) => ({...prev, q: searchText}),
           resetScroll: false,
         })
       }
@@ -60,23 +38,15 @@ export function FilterControls({
   }, [searchText, search, navigate])
 
   const handleCategoryChange = (category: string) => {
-    const newSearch = cleanSearchParams({
-      ...search,
-      category: category || undefined,
-    })
     navigate({
-      search: newSearch,
+      search: (prev) => ({...prev, category: category || undefined}),
       resetScroll: false,
     })
   }
 
   const handleInStockChange = (inStock: boolean) => {
-    const newSearch = cleanSearchParams({
-      ...search,
-      inStock: inStock ? true : undefined,
-    })
     navigate({
-      search: newSearch,
+      search: (prev) => ({...prev, inStock: inStock ? true : undefined}),
       resetScroll: false,
     })
   }
@@ -101,7 +71,7 @@ export function FilterControls({
                 type="text"
                 className="input w-full"
                 placeholder="Search products..."
-                value={searchText}
+                value={searchText ?? ''}
                 onChange={(e) => setSearchText(e.target.value)} />
           </fieldset>
 

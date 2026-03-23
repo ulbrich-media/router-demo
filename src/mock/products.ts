@@ -71,9 +71,9 @@ export async function getProducts(): Promise<Product[]> {
   return PRODUCTS
 }
 
-export async function getProductById(id: number): Promise<Product | undefined> {
+export async function getProductById(id: number): Promise<Product | null> {
   await delay(300)
-  return PRODUCTS.find((p) => p.id === id)
+  return PRODUCTS.find((p) => p.id === id) ?? null
 }
 
 export interface ProductFilters {

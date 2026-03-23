@@ -3,6 +3,7 @@ import type { ErrorComponentProps } from '@tanstack/react-router'
 import { z } from 'zod'
 import { getProductById } from '@/mock/products'
 import { ProductEditPage } from '@/pages/ProductEditPage'
+import { NotFoundContent, ErrorContent } from '@/components/RouteStatus'
 
 const productFormSchema = z.object({
   name: z.string().min(1, 'Name is required'),
@@ -57,21 +58,9 @@ function ProductEditRouteComponent() {
 }
 
 function ProductEditNotFoundComponent() {
-  return (
-    <div className="max-w-lg">
-      <div className="alert alert-warning">
-        <span>Product not found. It may have been removed.</span>
-      </div>
-    </div>
-  )
+  return <NotFoundContent />
 }
 
 function ProductEditErrorComponent({ error }: ErrorComponentProps) {
-  return (
-    <div className="max-w-lg">
-      <div className="alert alert-error">
-        <span>Failed to load product for editing: {error.message}</span>
-      </div>
-    </div>
-  )
+  return <ErrorContent error={error} />
 }

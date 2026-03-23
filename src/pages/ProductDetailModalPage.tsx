@@ -14,7 +14,9 @@ export function ProductDetailModalPage({ product, productId, showEditLink }: Pro
   const navigateToList = ProductsLayoutRoute.useNavigate()
 
   return (
-      <Modal isOpen onClose={() => navigateToList({})} size="lg">
+      <Modal isOpen onClose={() => navigateToList({
+        search: (prev) => prev
+      })} size="lg">
     <div>
       <h2 className="text-2xl font-bold mb-4">{product.name}</h2>
 

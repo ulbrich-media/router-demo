@@ -2,6 +2,9 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import type { ErrorComponentProps } from '@tanstack/react-router'
 import { getProductById } from '@/mock/products'
 import { ProductDetailModalPage } from '@/pages/ProductDetailModalPage'
+import { Modal } from "@/components/Modal.tsx";
+import { Route as ProductsLayoutRoute } from "@/routes/_productsList.products/index.tsx";
+import { NotFoundContent, ErrorContent } from '@/components/RouteStatus'
 
 export const Route = createFileRoute('/_productsList/products/$productId')({
   params: {
@@ -36,21 +39,21 @@ function ProductDetailModalRouteComponent() {
 }
 
 function ProductNotFoundComponent() {
+  const navigateToList = ProductsLayoutRoute.useNavigate()
+
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="alert alert-warning max-w-sm">
-        <span>Product not found.</span>
-      </div>
-    </div>
+    <Modal isOpen onClose={() => navigateToList({ search: (prev) => prev })}>
+      <NotFoundContent />
+    </Modal>
   )
 }
 
 function ProductErrorComponent({ error }: ErrorComponentProps) {
+  const navigateToList = ProductsLayoutRoute.useNavigate()
+
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-      <div className="alert alert-error max-w-sm">
-        <span>Failed to load product: {error.message}</span>
-      </div>
-    </div>
+    <Modal isOpen onClose={() => navigateToList({ search: (prev) => prev })}>
+      <ErrorContent error={error} />
+    </Modal>
   )
 }
