@@ -12,7 +12,7 @@ export function FormBlocker({
   isDirty,
   isSubmitting = false,
   dialogTitle,
-  dialogMessage
+  dialogMessage,
 }: FormBlockerProps) {
   const { proceed, reset, status } = useBlocker({
     shouldBlockFn: () => isDirty && !isSubmitting,

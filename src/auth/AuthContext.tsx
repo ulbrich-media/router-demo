@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react'
-import {currentUser, type User} from "@/mock/auth.ts";
+import { currentUser, type User } from '@/mock/auth.ts'
 
 export interface AuthState {
   isAuthenticated: boolean
@@ -26,7 +26,7 @@ const AUTH_STORAGE_KEY = 'auth.isAuthenticated'
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(
-    () => localStorage.getItem(AUTH_STORAGE_KEY) === 'true',
+    () => localStorage.getItem(AUTH_STORAGE_KEY) === 'true'
   )
 
   function login() {

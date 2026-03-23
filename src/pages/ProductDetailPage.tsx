@@ -7,7 +7,10 @@ interface ProductDetailPageProps {
   productId: string
 }
 
-export function ProductDetailPage({ product, productId }: ProductDetailPageProps) {
+export function ProductDetailPage({
+  product,
+  productId,
+}: ProductDetailPageProps) {
   return (
     <div className="max-w-xl">
       <div className="breadcrumbs text-sm mb-4">

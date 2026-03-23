@@ -1,7 +1,7 @@
 import { Route as ProductsListRoute } from '@/routes/_productsList.products/route.tsx'
 import { type ProductsSearch } from '@/routes/_productsList.products/route.tsx'
 import { useState, useEffect } from 'react'
-import {EraserIcon} from "lucide-react";
+import { EraserIcon } from 'lucide-react'
 
 interface FilterControlsProps {
   search: ProductsSearch
@@ -28,7 +28,7 @@ export function FilterControls({
     const timeoutId = setTimeout(() => {
       if (searchText !== q) {
         navigate({
-          search: (prev) => ({...prev, q: searchText}),
+          search: (prev) => ({ ...prev, q: searchText }),
           resetScroll: false,
         })
       }
@@ -39,14 +39,17 @@ export function FilterControls({
 
   const handleCategoryChange = (category: string) => {
     navigate({
-      search: (prev) => ({...prev, category: category || undefined}),
+      search: (prev) => ({ ...prev, category: category || undefined }),
       resetScroll: false,
     })
   }
 
   const handleInStockChange = (inStock: boolean) => {
     navigate({
-      search: (prev) => ({...prev, inStock: inStock ? true : undefined}),
+      search: (prev) => ({
+        ...prev,
+        inStock: inStock ? true : undefined,
+      }),
       resetScroll: false,
     })
   }
@@ -68,26 +71,27 @@ export function FilterControls({
           <fieldset className="fieldset">
             <legend className="fieldset-legend">Search</legend>
             <input
-                type="text"
-                className="input w-full"
-                placeholder="Search products..."
-                value={searchText ?? ''}
-                onChange={(e) => setSearchText(e.target.value)} />
+              type="text"
+              className="input w-full"
+              placeholder="Search products..."
+              value={searchText ?? ''}
+              onChange={(e) => setSearchText(e.target.value)}
+            />
           </fieldset>
 
           {/* Category Filter */}
           <fieldset className="fieldset">
             <legend className="fieldset-legend">Category</legend>
             <select
-                className="select select-bordered w-full"
-                value={search.category || ''}
-                onChange={(e) => handleCategoryChange(e.target.value)}
+              className="select select-bordered w-full"
+              value={search.category || ''}
+              onChange={(e) => handleCategoryChange(e.target.value)}
             >
               <option value="">All Categories</option>
               {availableCategories.map((category) => (
-                  <option key={category} value={category}>
-                    {category}
-                  </option>
+                <option key={category} value={category}>
+                  {category}
+                </option>
               ))}
             </select>
           </fieldset>
@@ -96,10 +100,12 @@ export function FilterControls({
           <fieldset className="fieldset">
             <legend className="fieldset-legend">Availability</legend>
             <label className="label pt-2">
-              <input type="checkbox"
-                     className="toggle toggle-success"
-                     checked={search.inStock || false}
-                     onChange={(e) => handleInStockChange(e.target.checked)} />
+              <input
+                type="checkbox"
+                className="toggle toggle-success"
+                checked={search.inStock || false}
+                onChange={(e) => handleInStockChange(e.target.checked)}
+              />
               In Stock Only
             </label>
           </fieldset>
@@ -108,15 +114,12 @@ export function FilterControls({
           <fieldset className="fieldset">
             <legend className="fieldset-legend">&nbsp;</legend>
             <div>
-            {hasActiveFilters && (
-                <button
-                    onClick={handleClearFilters}
-                    className="btn btn-ghost"
-                >
-                  <EraserIcon className="size-4"/>
+              {hasActiveFilters && (
+                <button onClick={handleClearFilters} className="btn btn-ghost">
+                  <EraserIcon className="size-4" />
                   Clear Filters
                 </button>
-            )}
+              )}
             </div>
           </fieldset>
         </div>

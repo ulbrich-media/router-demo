@@ -50,7 +50,10 @@ export function NavBar() {
                 </div>
                 <span className="font-medium">{user.name}</span>
               </div>
-              <button className="btn btn-ghost btn-sm gap-1" onClick={handleLogout}>
+              <button
+                className="btn btn-ghost btn-sm gap-1"
+                onClick={handleLogout}
+              >
                 <LogOutIcon className="size-4" />
                 <span className="hidden sm:inline">Log out</span>
               </button>

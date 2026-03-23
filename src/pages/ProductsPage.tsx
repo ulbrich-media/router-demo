@@ -64,8 +64,12 @@ export function ProductsPage({
             <div key={product.id} className="card bg-base-200 shadow">
               <div className="card-body">
                 <h2 className="card-title">{product.name}</h2>
-                <p className="text-sm text-base-content/70">{product.category}</p>
-                <p className="text-lg font-semibold">${product.price.toFixed(2)}</p>
+                <p className="text-sm text-base-content/70">
+                  {product.category}
+                </p>
+                <p className="text-lg font-semibold">
+                  ${product.price.toFixed(2)}
+                </p>
                 <div className="flex items-center gap-2 mb-2">
                   <span
                     className={`badge ${product.inStock ? 'badge-success' : 'badge-error'}`}

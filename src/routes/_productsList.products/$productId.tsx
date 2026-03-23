@@ -2,16 +2,16 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import type { ErrorComponentProps } from '@tanstack/react-router'
 import { getProductById } from '@/mock/products'
 import { ProductDetailModalPage } from '@/pages/ProductDetailModalPage'
-import { Modal } from "@/components/Modal.tsx";
-import { Route as ProductsLayoutRoute } from "@/routes/_productsList.products/index.tsx";
+import { Modal } from '@/components/Modal.tsx'
+import { Route as ProductsLayoutRoute } from '@/routes/_productsList.products/index.tsx'
 import { NotFoundContent, ErrorContent } from '@/components/RouteStatus'
 
 export const Route = createFileRoute('/_productsList/products/$productId')({
   params: {
-    parse: ({productId: productIdRaw}) => {
-      const productId = Number(productIdRaw);
+    parse: ({ productId: productIdRaw }) => {
+      const productId = Number(productIdRaw)
       if (!Number.isInteger(productId) || productId <= 0) {
-        throw new Error('Invalid ID');
+        throw new Error('Invalid ID')
       }
       return { productId }
     },
@@ -33,9 +33,17 @@ export const Route = createFileRoute('/_productsList/products/$productId')({
 function ProductDetailModalRouteComponent() {
   const { product } = Route.useLoaderData()
   const { productId } = Route.useParams()
-  const { auth: { isAuthenticated }} = Route.useRouteContext()
+  const {
+    auth: { isAuthenticated },
+  } = Route.useRouteContext()
 
-  return <ProductDetailModalPage product={product} productId={productId} showEditLink={isAuthenticated} />
+  return (
+    <ProductDetailModalPage
+      product={product}
+      productId={productId}
+      showEditLink={isAuthenticated}
+    />
+  )
 }
 
 function ProductNotFoundComponent() {

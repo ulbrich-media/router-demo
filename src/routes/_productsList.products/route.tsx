@@ -1,7 +1,11 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { z } from 'zod'
-import { getProducts, filterProducts, getUniqueCategories } from '@/mock/products'
+import {
+  getProducts,
+  filterProducts,
+  getUniqueCategories,
+} from '@/mock/products'
 import { ProductsLayoutPage } from '@/pages/ProductsLayoutPage'
 
 const productsSearchSchema = z.object({
@@ -29,7 +33,9 @@ function ProductsLayoutRouteComponent() {
     queryFn: getProducts,
   })
 
-  const { auth: { isAuthenticated } } = Route.useRouteContext();
+  const {
+    auth: { isAuthenticated },
+  } = Route.useRouteContext()
 
   // Filter products based on search params
   const filteredProducts = filterProducts(allProducts, search)

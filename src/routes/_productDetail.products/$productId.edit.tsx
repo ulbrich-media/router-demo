@@ -15,12 +15,14 @@ const productFormSchema = z.object({
 
 type ProductFormValues = z.infer<typeof productFormSchema>
 
-export const Route = createFileRoute('/_productDetail/products/$productId/edit')({
+export const Route = createFileRoute(
+  '/_productDetail/products/$productId/edit'
+)({
   params: {
-    parse: ({productId: productIdRaw}) => {
-      const productId = Number(productIdRaw);
+    parse: ({ productId: productIdRaw }) => {
+      const productId = Number(productIdRaw)
       if (!Number.isInteger(productId) || productId <= 0) {
-        throw new Error('Invalid ID');
+        throw new Error('Invalid ID')
       }
       return { productId }
     },
@@ -54,7 +56,13 @@ function ProductEditRouteComponent() {
     console.log('Saved:', data)
   }
 
-  return <ProductEditPage product={product} productId={productId} onSubmit={handleSubmit} />
+  return (
+    <ProductEditPage
+      product={product}
+      productId={productId}
+      onSubmit={handleSubmit}
+    />
+  )
 }
 
 function ProductEditNotFoundComponent() {

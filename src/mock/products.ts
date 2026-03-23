@@ -82,7 +82,10 @@ export interface ProductFilters {
   inStock?: boolean
 }
 
-export function filterProducts(products: Product[], filters: ProductFilters): Product[] {
+export function filterProducts(
+  products: Product[],
+  filters: ProductFilters
+): Product[] {
   return products.filter((product) => {
     // Text search in name and description
     if (filters.q) {
@@ -108,6 +111,6 @@ export function filterProducts(products: Product[], filters: ProductFilters): Pr
 }
 
 export function getUniqueCategories(products: Product[]): string[] {
-  const categories = products.map(p => p.category)
+  const categories = products.map((p) => p.category)
   return Array.from(new Set(categories)).sort()
 }

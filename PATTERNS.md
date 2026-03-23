@@ -102,12 +102,15 @@ Demonstrate `<Link>` and `useNavigate` with full type safety from the generated 
 These require no extra architecture — they follow from correct usage of the router.
 
 ### Code splitting
+
 Each file-based route is automatically code-split by the Vite plugin. Nothing to configure.
 
 ### Preloading
+
 Set `defaultPreload: "intent"` in the router config. Routes begin loading their `loader` data and JS chunk when the user hovers or focuses a `<Link>`. Demonstrate by hovering a product link and observing the network tab.
 
 ### Parallel data loading
+
 In a route tree with sibling or nested routes, each route's `loader` runs in parallel. Demonstrate with a layout route and a child route each having their own loader — both fire simultaneously.
 
 **Goal:** Show that these are not optimizations to add later. They are the default behavior of a well-structured router setup.

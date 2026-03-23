@@ -4,7 +4,7 @@ import { Route as ProductsLayoutRoute } from '@/routes/_productsList.products/ro
 import { FilterControls } from '@/components/FilterControls'
 import { type Product } from '@/mock/products'
 import { type ProductsSearch } from '@/routes/_productsList.products/route.tsx'
-import {BanIcon, EditIcon, EraserIcon, InfoIcon} from "lucide-react";
+import { BanIcon, EditIcon, EraserIcon, InfoIcon } from 'lucide-react'
 
 interface ProductsLayoutPageProps {
   products: Product[]
@@ -57,7 +57,7 @@ export function ProductsLayoutPage({
           </p>
           {hasActiveFilters && (
             <ProductsLayoutRoute.Link search={{}} className="btn btn-primary">
-                <EraserIcon className="size-4" />
+              <EraserIcon className="size-4" />
               Clear Filters
             </ProductsLayoutRoute.Link>
           )}
@@ -68,8 +68,12 @@ export function ProductsLayoutPage({
             <div key={product.id} className="card bg-base-300 shadow">
               <div className="card-body">
                 <h2 className="card-title">{product.name}</h2>
-                <p className="text-sm text-base-content/70">{product.category}</p>
-                <p className="text-lg font-semibold">{product.price.toFixed(2)} EUR</p>
+                <p className="text-sm text-base-content/70">
+                  {product.category}
+                </p>
+                <p className="text-lg font-semibold">
+                  {product.price.toFixed(2)} EUR
+                </p>
                 <div className="flex items-center gap-2 mb-2">
                   <span
                     className={`badge ${product.inStock ? 'badge-success' : 'badge-error'}`}
@@ -83,7 +87,7 @@ export function ProductsLayoutPage({
                     search={search}
                     className="btn btn-sm btn-primary"
                   >
-                      <InfoIcon className="size-4" />
+                    <InfoIcon className="size-4" />
                     View
                   </ProductDetailRoute.Link>
                   {showEditLink && (
@@ -92,7 +96,7 @@ export function ProductsLayoutPage({
                       className="btn btn-sm btn-primary btn-soft"
                     >
                       <EditIcon className="size-4" />
-                        Edit
+                      Edit
                     </ProductEditRoute.Link>
                   )}
                 </div>

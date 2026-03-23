@@ -104,18 +104,21 @@ interface ProductEditPageProps {
 ## Benefits
 
 ### For Development
+
 - **Clear Boundaries**: Easy to understand what each component is responsible for
 - **Predictable Data Flow**: Routes prepare → Pages render
 - **Reduced Coupling**: Pages don't depend on specific data sources
 - **Easier Debugging**: Infrastructure and UI concerns are separated
 
 ### For Testing
+
 - **Unit Testing**: Page components can be tested with mock props
 - **Integration Testing**: Routes can be tested independently
 - **Snapshot Testing**: UI components have predictable output
 - **Mocking**: Easy to mock data for page component tests
 
 ### For Maintenance
+
 - **Single Responsibility**: Each component has one clear purpose
 - **Reusability**: Pages can be used with different data sources
 - **Refactoring**: Infrastructure changes don't affect UI components
@@ -149,6 +152,7 @@ src/
 Instead of using generic `Link` components and router hooks, always use **route-specific** alternatives:
 
 #### ❌ Generic (Avoid)
+
 ```typescript
 import { Link, useParams } from '@tanstack/react-router'
 
@@ -161,6 +165,7 @@ const params = useParams()
 ```
 
 #### ✅ Route-Specific (Preferred)
+
 ```typescript
 import { Route as ProductsIndexRoute } from '@/routes/products/index'
 import { Route as ProductDetailRoute } from '@/routes/products/$productId/index'
@@ -200,6 +205,7 @@ import { Route as IndexRoute } from '@/routes/index'
 ## Implementation Guidelines
 
 ### Route Component Responsibilities
+
 1. **Extract route parameters** using `Route.useParams()`
 2. **Fetch data** with TanStack Query or other state managers
 3. **Handle loading states** with appropriate UI
@@ -209,6 +215,7 @@ import { Route as IndexRoute } from '@/routes/index'
 7. **Pass clean, validated data** as props to page components
 
 ### Page Component Responsibilities
+
 1. **Define clear props interfaces** for all required data
 2. **Focus on UI rendering** and component composition
 3. **Handle user interactions** that don't require side effects
@@ -218,6 +225,7 @@ import { Route as IndexRoute } from '@/routes/index'
 7. **Use route-specific links** instead of generic Link components
 
 ### Naming Conventions
+
 - Route components: `{Feature}RouteComponent`
 - Page components: `{Feature}Page`
 - Props interfaces: `{Feature}PageProps`
@@ -225,6 +233,7 @@ import { Route as IndexRoute } from '@/routes/index'
 ## Complete Example
 
 ### Route Component with Route-Specific Patterns
+
 ```typescript
 // src/routes/products/$productId/index.tsx
 import { createFileRoute, notFound } from '@tanstack/react-router'
@@ -255,6 +264,7 @@ function ProductDetailRouteComponent() {
 ```
 
 ### Page Component with Route-Specific Links
+
 ```typescript
 // src/pages/ProductDetailPage.tsx
 import { Route as ProductsIndexRoute } from '@/routes/products/index'
@@ -317,6 +327,7 @@ export function ProductDetailPage({ product, productId }: ProductDetailPageProps
 9. **User interactions** handled by page component or passed up as callbacks
 
 This pattern ensures that:
+
 - **Routes prepare the world** for page components with proper data and state management
 - **Pages focus purely on presenting that world** to users with type-safe navigation
 - **Route-specific patterns** provide compile-time safety and better developer experience

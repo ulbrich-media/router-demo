@@ -23,7 +23,11 @@ interface ProductEditPageProps {
   onSubmit: (data: ProductFormValues) => Promise<void>
 }
 
-export function ProductEditPage({ product, productId, onSubmit }: ProductEditPageProps) {
+export function ProductEditPage({
+  product,
+  productId,
+  onSubmit,
+}: ProductEditPageProps) {
   const {
     register,
     handleSubmit,
@@ -74,7 +78,9 @@ export function ProductEditPage({ product, productId, onSubmit }: ProductEditPag
       <div className="card bg-base-100 shadow-lg">
         <div className="card-body">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-            <div className="divider divider-start text-base-content/70">Product Information</div>
+            <div className="divider divider-start text-base-content/70">
+              Product Information
+            </div>
 
             <div className="form-control">
               <label className="label">
@@ -88,7 +94,9 @@ export function ProductEditPage({ product, productId, onSubmit }: ProductEditPag
               />
               {errors.name && (
                 <label className="label">
-                  <span className="label-text-alt text-error">{errors.name.message}</span>
+                  <span className="label-text-alt text-error">
+                    {errors.name.message}
+                  </span>
                 </label>
               )}
             </div>
@@ -105,7 +113,9 @@ export function ProductEditPage({ product, productId, onSubmit }: ProductEditPag
               />
               {errors.category && (
                 <label className="label">
-                  <span className="label-text-alt text-error">{errors.category.message}</span>
+                  <span className="label-text-alt text-error">
+                    {errors.category.message}
+                  </span>
                 </label>
               )}
             </div>
@@ -122,12 +132,16 @@ export function ProductEditPage({ product, productId, onSubmit }: ProductEditPag
               />
               {errors.description && (
                 <label className="label">
-                  <span className="label-text-alt text-error">{errors.description.message}</span>
+                  <span className="label-text-alt text-error">
+                    {errors.description.message}
+                  </span>
                 </label>
               )}
             </div>
 
-            <div className="divider divider-start text-base-content/70">Pricing & Availability</div>
+            <div className="divider divider-start text-base-content/70">
+              Pricing & Availability
+            </div>
 
             <div className="form-control">
               <label className="label">
@@ -143,14 +157,18 @@ export function ProductEditPage({ product, productId, onSubmit }: ProductEditPag
               />
               {errors.price && (
                 <label className="label">
-                  <span className="label-text-alt text-error">{errors.price.message}</span>
+                  <span className="label-text-alt text-error">
+                    {errors.price.message}
+                  </span>
                 </label>
               )}
             </div>
 
             <div className="form-control">
               <label className="cursor-pointer label">
-                <span className="label-text font-medium">Product Availability</span>
+                <span className="label-text font-medium">
+                  Product Availability
+                </span>
                 <input
                   type="checkbox"
                   className="toggle toggle-success"

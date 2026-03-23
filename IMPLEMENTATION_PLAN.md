@@ -5,12 +5,14 @@ This document outlines the comprehensive implementation plan to fulfill all patt
 ## Current State Analysis
 
 ✅ **Already Implemented:**
+
 - Basic route structure with file-based routing
 - Separation of concerns (routes vs pages)
 - Route-specific links and hooks
 - Basic page components with props interfaces
 
 ❌ **Missing Patterns:**
+
 - All 7 patterns from PATTERNS.md need to be implemented
 
 ---
@@ -20,6 +22,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
 **Route:** `/products`
 
 ### Tasks:
+
 1. **Add search params validation to products route**
    - Define search schema with `q`, `category`, `inStock` parameters
    - Use `validateSearch` in route definition
@@ -40,6 +43,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
    - Clear filters button
 
 ### Files to modify:
+
 - `src/routes/products/index.tsx`
 - `src/pages/ProductsPage.tsx`
 - `src/mock/products.ts` (add filtering utilities)
@@ -51,6 +55,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
 **Route:** `/products` (extends Pattern 1)
 
 ### Tasks:
+
 1. **Create Zod schema for search params**
    - Define schema with defaults
    - Handle type coercion (string to boolean for `inStock`)
@@ -64,6 +69,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
    - Update component prop types
 
 ### Files to modify:
+
 - `src/routes/products/index.tsx`
 - `src/pages/ProductsPage.tsx`
 
@@ -74,6 +80,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
 **Route:** `/products/$productId` as modal overlay on `/products`
 
 ### Tasks:
+
 1. **Restructure routes for modal behavior**
    - Create layout route for products
    - Make product detail a child route
@@ -93,6 +100,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
    - Share URL functionality
 
 ### Files to create/modify:
+
 - `src/routes/products.tsx` (layout route)
 - `src/routes/products/index.tsx` (move to child)
 - `src/routes/products/$productId.tsx` (modal child)
@@ -106,6 +114,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
 **Route:** `/products/$productId/edit`
 
 ### Tasks:
+
 1. **Implement useBlocker in ProductEditPage**
    - Block navigation when form is dirty
    - Show confirmation dialog
@@ -121,10 +130,12 @@ This document outlines the comprehensive implementation plan to fulfill all patt
    - Handle form reset after save
 
 ### Files to modify:
+
 - `src/pages/ProductEditPage.tsx`
 - `src/routes/products/$productId/edit.tsx`
 
 ### Files to create:
+
 - `src/components/UnsavedChangesDialog.tsx`
 
 ---
@@ -134,6 +145,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
 **Routes:** `/products/$productId`, `/products/$productId/edit`
 
 ### Tasks:
+
 1. **Create mock authentication system**
    - Auth context and provider
    - Login/logout functionality
@@ -160,6 +172,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
    - Remove auth checks
 
 ### Files to create:
+
 - `src/auth/AuthContext.tsx`
 - `src/auth/AuthProvider.tsx`
 - `src/components/LoginPage.tsx`
@@ -168,6 +181,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
 - `src/components/NotFoundComponent.tsx`
 
 ### Files to modify:
+
 - `src/routes/products/$productId/index.tsx`
 - `src/routes/products/$productId/edit.tsx`
 - `src/pages/ProductDetailPage.tsx`
@@ -181,6 +195,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
 **Used throughout the app**
 
 ### Tasks:
+
 1. **Audit and upgrade all navigation**
    - Ensure all `Link` components are route-specific
    - Update `useNavigate` calls to be type-safe
@@ -192,6 +207,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
    - Document generated route tree usage
 
 ### Files to audit:
+
 - All page components
 - All route components
 - Navigation components
@@ -203,6 +219,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
 **Applied globally**
 
 ### Tasks:
+
 1. **Configure router for performance**
    - Set `defaultPreload: "intent"` in router config
    - Verify code splitting is working
@@ -219,6 +236,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
    - Performance metrics
 
 ### Files to modify:
+
 - `src/main.tsx` (router configuration)
 - Add layout routes with loaders
 
@@ -227,21 +245,25 @@ This document outlines the comprehensive implementation plan to fulfill all patt
 ## Implementation Order
 
 ### Phase 1: Foundation (Patterns 5 & 6)
+
 1. Implement authentication system
 2. Add route-level loaders and validation
 3. Ensure complete type-safe navigation
 
 ### Phase 2: URL State Management (Patterns 1 & 2)
+
 1. Add search params to products route
 2. Implement filtering with Zod validation
 3. Create filter UI components
 
 ### Phase 3: Advanced UX (Patterns 3 & 4)
+
 1. Implement modal routing system
 2. Add navigation blocker for forms
 3. Create confirmation dialogs
 
 ### Phase 4: Performance (Pattern 7)
+
 1. Configure router performance settings
 2. Add parallel loading demonstrations
 3. Implement monitoring and analytics
@@ -251,6 +273,7 @@ This document outlines the comprehensive implementation plan to fulfill all patt
 ## Success Criteria
 
 Each pattern should demonstrate:
+
 - ✅ **Working implementation** following the specification
 - ✅ **Type safety** throughout the implementation
 - ✅ **Good UX** with proper loading states and error handling
