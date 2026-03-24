@@ -6,6 +6,9 @@ import { AuthProvider, useAuth } from '@/auth/AuthContext'
 import './index.css'
 import { routeTree } from './routeTree.gen'
 import { PageSpinner } from '@/components/RouteStatus.tsx'
+import { applyTheme, getTheme } from '@/settings'
+
+applyTheme(getTheme())
 
 const queryClient = new QueryClient()
 

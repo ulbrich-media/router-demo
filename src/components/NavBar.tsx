@@ -1,7 +1,7 @@
 import { Route as HomeRoute } from '@/routes/index.tsx'
 import { Route as ProductsListRoute } from '@/routes/_productsList.products/index.tsx'
 import { Route as LoginRoute } from '@/routes/login.tsx'
-import { Route as SettingsRoute } from '@/routes/settings.tsx'
+import { Route as SettingsRoute } from '@/routes/settings/index.tsx'
 import { useAuth } from '@/auth/AuthContext'
 import { useRouter } from '@tanstack/react-router'
 import {
@@ -9,8 +9,9 @@ import {
   LogInIcon,
   LogOutIcon,
   SettingsIcon,
-  User2Icon,
+  PalmtreeIcon,
 } from 'lucide-react'
+import { UserAvatar } from '@/components/UserAvatar'
 
 export function NavBar() {
   const { isAuthenticated, user, logout } = useAuth()
@@ -27,7 +28,7 @@ export function NavBar() {
     <nav className="navbar bg-base-300 shadow-sm px-4">
       <div className="navbar-start">
         <HomeRoute.Link className="btn btn-ghost text-lg font-bold">
-          Router Demo
+          <PalmtreeIcon className="size-5 -mt-1" /> Router Demo
         </HomeRoute.Link>
       </div>
 
@@ -61,11 +62,7 @@ export function NavBar() {
           {isAuthenticated && user ? (
             <>
               <div className="hidden sm:flex items-center gap-2 text-sm">
-                <div className="avatar avatar-placeholder">
-                  <div className="bg-primary text-primary-content w-8 rounded-full">
-                    <User2Icon className="size-4" />
-                  </div>
-                </div>
+                <UserAvatar name={user.name} />
                 <span className="font-medium">{user.name}</span>
               </div>
               <button

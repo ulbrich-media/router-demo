@@ -50,7 +50,7 @@ export function ProductEditPage({
   }, [product, reset])
 
   return (
-    <div className="max-w-lg">
+    <div className="max-w-lg mx-auto">
       {/* Form blocker for unsaved changes */}
       <FormBlocker isDirty={isDirty} isSubmitting={isSubmitting} />
 
