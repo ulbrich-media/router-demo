@@ -33,7 +33,23 @@ Define a Zod schema for the search params and pass it to `validateSearch`. This 
 
 ---
 
-## 3. Dialog managed by a route
+## 3. Nested routes with tab navigation
+
+**Route:** `/settings`, `/settings/appearance`, `/settings/account`
+
+Use a layout route (`/settings`) with an `<Outlet />` to share a common tab bar across child routes. Each tab corresponds to a real URL — the active tab is determined by the matched route, not by component state.
+
+- The layout route renders the heading and tab nav; child routes render only their own content via `<Outlet />`
+- Each tab is a route-specific `<Link>` with `activeProps` for the active style — no `useState` for active tab tracking
+- The index tab uses `activeOptions={{ exact: true }}` to prevent matching on child routes
+- Navigating directly to `/settings/appearance` opens the correct tab without any client-side coordination
+- The browser back button and deep links work naturally
+
+**Goal:** Show that tab navigation is just nested routing — the URL is the source of truth for which tab is open.
+
+---
+
+## 4. Dialog managed by a route
 
 **Route:** `/products/$productId` rendered as a modal overlay on top of `/products`
 
@@ -49,7 +65,7 @@ Use TanStack Router's support for co-rendering parent and child routes to show a
 
 ---
 
-## 4. Navigation blocker for unsaved changes
+## 5. Navigation blocker for unsaved changes
 
 **Route:** `/products/$productId/edit`
 
@@ -64,7 +80,7 @@ Use TanStack Router's `useBlocker` hook to intercept navigation away from the ed
 
 ---
 
-## 5. Route-level data loading, param validation, and auth
+## 6. Route-level data loading, param validation, and auth
 
 **Routes:** `/products/$productId`, `/products/$productId/edit`
 
@@ -81,7 +97,7 @@ Also demonstrate the `params` validation option on the route to ensure `$product
 
 ---
 
-## 6. Type-safe navigation
+## 7. Type-safe navigation
 
 **Used throughout the app**
 
@@ -95,7 +111,7 @@ Demonstrate `<Link>` and `useNavigate` with full type safety from the generated 
 
 ---
 
-## 7. Performance patterns
+## 8. Performance patterns
 
 **Applied globally**
 
