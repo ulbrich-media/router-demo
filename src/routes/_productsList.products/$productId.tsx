@@ -33,17 +33,12 @@ export const Route = createFileRoute('/_productsList/products/$productId')({
 
 function ProductDetailModalRouteComponent() {
   const { product } = Route.useLoaderData()
-  const { productId } = Route.useParams()
   const {
     auth: { isAuthenticated },
   } = Route.useRouteContext()
 
   return (
-    <ProductDetailModalPage
-      product={product}
-      productId={productId}
-      showEditLink={isAuthenticated}
-    />
+    <ProductDetailModalPage product={product} showEditLink={isAuthenticated} />
   )
 }
 

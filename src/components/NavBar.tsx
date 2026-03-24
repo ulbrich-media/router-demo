@@ -1,4 +1,4 @@
-import { Route as IndexRoute } from '@/routes/index'
+import { Route as HomeRoute } from '@/routes/index.tsx'
 import { Route as ProductsListRoute } from '@/routes/_productsList.products/index.tsx'
 import { Route as LoginRoute } from '@/routes/login.tsx'
 import { Route as SettingsRoute } from '@/routes/settings.tsx'
@@ -9,27 +9,30 @@ import {
   LogInIcon,
   LogOutIcon,
   SettingsIcon,
+  User2Icon,
 } from 'lucide-react'
 
 export function NavBar() {
   const { isAuthenticated, user, logout } = useAuth()
   const router = useRouter()
+  const navigateToHome = HomeRoute.useNavigate()
 
   function handleLogout() {
     logout()
     router.invalidate()
+    navigateToHome({})
   }
 
   return (
     <nav className="navbar bg-base-300 shadow-sm px-4">
       <div className="navbar-start">
-        <IndexRoute.Link className="btn btn-ghost text-lg font-bold">
+        <HomeRoute.Link className="btn btn-ghost text-lg font-bold">
           Router Demo
-        </IndexRoute.Link>
+        </HomeRoute.Link>
       </div>
 
       <div className="navbar-center hidden sm:flex">
-        <ul className="menu menu-horizontal">
+        <ul className="menu menu-horizontal gap-1">
           <li>
             <ProductsListRoute.Link
               activeProps={{
@@ -59,8 +62,8 @@ export function NavBar() {
             <>
               <div className="hidden sm:flex items-center gap-2 text-sm">
                 <div className="avatar avatar-placeholder">
-                  <div className="bg-accent text-accent-content w-8 rounded-full">
-                    <span className="text-xs">{user.name.charAt(0)}</span>
+                  <div className="bg-primary text-primary-content w-8 rounded-full">
+                    <User2Icon className="size-4" />
                   </div>
                 </div>
                 <span className="font-medium">{user.name}</span>

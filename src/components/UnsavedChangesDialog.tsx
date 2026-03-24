@@ -1,4 +1,5 @@
 import { Modal } from './Modal'
+import { AlertTriangleIcon } from 'lucide-react'
 
 interface UnsavedChangesDialogProps {
   isOpen: boolean
@@ -18,7 +19,7 @@ export function UnsavedChangesDialog({
   return (
     <Modal isOpen={isOpen} onClose={onCancel}>
       <div className="text-center">
-        <div className="text-6xl mb-4">⚠️</div>
+        <AlertTriangleIcon className="mx-auto mb-4 size-12 text-warning" />
         <h3 className="text-2xl font-bold mb-4">{title}</h3>
         <p className="text-base-content/80 mb-6 leading-relaxed">{message}</p>
 
@@ -26,7 +27,7 @@ export function UnsavedChangesDialog({
           <button onClick={onCancel} className="btn btn-ghost">
             Stay on Page
           </button>
-          <button onClick={onConfirm} className="btn btn-error">
+          <button onClick={onConfirm} className="btn btn-warning">
             Leave Without Saving
           </button>
         </div>

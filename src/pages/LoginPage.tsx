@@ -1,12 +1,15 @@
 import { Route as HomeRoute } from '@/routes/index.tsx'
 import { useAuth } from '@/auth/AuthContext.tsx'
+import { useRouter } from '@tanstack/react-router'
 
 export function LoginPage() {
   const navigateToHome = HomeRoute.useNavigate()
   const { login } = useAuth()
+  const router = useRouter()
 
   const onLogin = () => {
     login()
+    router.invalidate()
     navigateToHome({ replace: true })
   }
 

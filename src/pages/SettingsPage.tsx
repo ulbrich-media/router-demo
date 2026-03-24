@@ -16,7 +16,7 @@ export function SettingsPage() {
               <div>
                 <div className="font-medium">Slow Mode</div>
                 <div className="text-sm text-base-content/60">
-                  Increases mock request delay by 10×
+                  Increases request delay to show loading indicators
                 </div>
               </div>
             </div>

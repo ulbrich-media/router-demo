@@ -1,13 +1,12 @@
-import { createFileRoute, notFound } from '@tanstack/react-router'
+import { createFileRoute, notFound, redirect } from '@tanstack/react-router'
 import type { ErrorComponentProps } from '@tanstack/react-router'
-import { getProductById } from '@/mock/products'
+import { getProductById, updateProduct } from '@/mock/products'
 import {
   ProductEditPage,
   type ProductFormValues,
 } from '@/pages/ProductEditPage'
 import { NotFoundContent, ErrorContent } from '@/components/RouteStatus'
 import { Route as ListRoute } from '../_productsList.products/index.tsx'
-
 export const Route = createFileRoute(
   '/_productDetail/products/$productId/edit'
 )({
@@ -23,7 +22,7 @@ export const Route = createFileRoute(
   },
   beforeLoad: ({ context }) => {
     if (!context.auth.isAuthenticated) {
-      throw notFound()
+      throw redirect({ to: '/login' })
     }
   },
   loader: async ({ params: { productId }, context: { queryClient } }) => {
@@ -46,10 +45,9 @@ function ProductEditRouteComponent() {
   const navigateToList = ListRoute.useNavigate()
 
   const handleSubmit = async (data: ProductFormValues) => {
-    // Simulate save — no real API yet
-    await new Promise((resolve) => setTimeout(resolve, 600))
-    console.log('Saved:', data)
-    navigateToList({})
+    return updateProduct(productId, data).then(() => {
+      navigateToList({})
+    })
   }
 
   return (

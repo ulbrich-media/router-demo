@@ -52,12 +52,7 @@ export function ProductEditPage({
   return (
     <div className="max-w-lg">
       {/* Form blocker for unsaved changes */}
-      <FormBlocker
-        isDirty={isDirty}
-        isSubmitting={isSubmitting}
-        dialogTitle="Unsaved Product Changes"
-        dialogMessage="You have unsaved changes to this product that will be lost if you continue. Are you sure you want to leave without saving?"
-      />
+      <FormBlocker isDirty={isDirty} isSubmitting={isSubmitting} />
 
       <div className="breadcrumbs text-sm mb-4">
         <ul>

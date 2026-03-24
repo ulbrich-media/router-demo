@@ -35,7 +35,7 @@ export function FilterControls({
     }, 300)
 
     return () => clearTimeout(timeoutId)
-  }, [searchText, search, navigate])
+  }, [searchText, q, navigate])
 
   const handleCategoryChange = (category: string) => {
     navigate({

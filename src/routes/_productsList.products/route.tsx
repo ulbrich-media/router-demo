@@ -6,7 +6,7 @@ import {
   filterProducts,
   getUniqueCategories,
 } from '@/mock/products'
-import { ProductsLayoutPage } from '@/pages/ProductsLayoutPage'
+import { ProductsListPage } from '@/pages/ProductsListPage.tsx'
 
 const productsSearchSchema = z.object({
   q: z.string().optional(),
@@ -44,7 +44,7 @@ function ProductsLayoutRouteComponent() {
   return (
     <>
       {/* Products List - always rendered */}
-      <ProductsLayoutPage
+      <ProductsListPage
         products={filteredProducts}
         search={search}
         availableCategories={availableCategories}

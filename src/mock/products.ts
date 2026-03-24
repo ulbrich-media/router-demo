@@ -1,3 +1,6 @@
+import { getSlowMode } from '@/settings'
+import type { ProductFormValues } from '@/pages/ProductEditPage.tsx'
+
 export interface Product {
   id: number
   name: string
@@ -64,8 +67,6 @@ export const PRODUCTS: Product[] = [
   },
 ]
 
-import { getSlowMode } from '@/settings'
-
 const delay = (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, getSlowMode() ? ms * 10 : ms))
 
@@ -77,6 +78,12 @@ export async function getProducts(): Promise<Product[]> {
 export async function getProductById(id: number): Promise<Product | null> {
   await delay(300)
   return PRODUCTS.find((p) => p.id === id) ?? null
+}
+
+export async function updateProduct(id: number, product: ProductFormValues) {
+  await delay(600)
+  console.log('Product updated', id, product)
+  return true
 }
 
 export interface ProductFilters {

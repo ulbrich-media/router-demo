@@ -6,13 +6,11 @@ import { BoxIcon, PencilIcon } from 'lucide-react'
 
 interface ProductDetailModalPageProps {
   product: Product
-  productId: number
   showEditLink: boolean
 }
 
 export function ProductDetailModalPage({
   product,
-  productId,
   showEditLink,
 }: ProductDetailModalPageProps) {
   const navigateToList = ProductsLayoutRoute.useNavigate()
@@ -61,7 +59,7 @@ export function ProductDetailModalPage({
             {showEditLink && (
               <div className="pt-4 space-y-3">
                 <ProductEditRoute.Link
-                  params={{ productId }}
+                  params={{ productId: product.id }}
                   className="btn btn-primary"
                 >
                   <PencilIcon className="size-4" />
